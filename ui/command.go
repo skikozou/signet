@@ -24,32 +24,36 @@ func (u *UI) handleCommand(line string) bool {
 
 	case "connect":
 		if len(args) != 1 {
-			u.appendLog("usage: connect <addr>")
+			u.appendShell("usage: connect <addr>") // Shell
 			return false
 		}
 		if err := u.node.Connect(args[0]); err != nil {
-			u.appendLog(err.Error())
+			u.appendShell(err.Error()) // Shell
 		}
 
 	case "msg":
 		if len(args) < 2 {
-			u.appendLog("usage: msg <peer> <message>")
+			u.appendShell("usage: msg u003cpeeru003e u003cmessageu003e") // Shell
 			return false
 		}
 		peer := args[0]
 		msg := strings.Join(args[1:], " ")
 		if err := u.node.Send(peer, msg); err != nil {
-			u.appendLog(err.Error())
+			u.appendShell(err.Error()) // Shell
+		} else {
+			u.appendShellf("[sent to %s] %s", peer, msg)
 		}
 
 	case "broadcast":
 		if len(args) < 1 {
-			u.appendLog("usage: broadcast <message>")
+			u.appendShell("usage: broadcast <message>") // Shell
 			return false
 		}
 		msg := strings.Join(args, " ")
 		if err := u.node.Broadcast(msg); err != nil {
-			u.appendLog(err.Error())
+			u.appendShell(err.Error()) // Shell
+		} else {
+			u.appendShellf("[broadcast] %s", msg)
 		}
 
 	case "exit", "quit":
